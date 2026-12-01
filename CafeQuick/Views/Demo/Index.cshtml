@@ -1,0 +1,2 @@
+@model List<CafeQuick.Models.MenuItem>
+<!DOCTYPE html><html><head><title>CafeQuick data demo</title></head><body><h1>CafeQuick menu</h1><form method="get"><input name="search" placeholder="Search menu"/><button>Search</button></form><p><a href="/Demo/Lazy">Lazy loading</a> | <a href="/Demo/Compare/2">SQL vs LINQ</a></p><table><tr><th>Name</th><th>Category</th><th>Price (JMD)</th></tr>@foreach(var item in Model){<tr><td>@item.Name</td><td>@item.Category.Name</td><td>@item.Price</td></tr>}</table></body></html>

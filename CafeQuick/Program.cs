@@ -1,0 +1,17 @@
+using CafeQuick.Data;
+using CafeQuick.Services;
+using CafeQuick.Middleware;
+using Microsoft.EntityFrameworkCore;
+var builder=WebApplication.CreateBuilder(args);
+builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<ApplicationDbContext>(o=>o.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")).UseLazyLoadingProxies());
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+builder.Services.AddScoped<IOrderService,OrderService>();
+builder.Services.AddScoped<MenuService>();
+var app=builder.Build();
+app.UseMiddleware<RequestTimingMiddleware>();
+app.UseExceptionHandler("/error");
+app.UseRouting();
+app.MapControllerRoute("default","{controller=Demo}/{action=Index}/{id?}");
+app.MapGet("/error",()=>Results.Problem("Unable to process request."));
+app.Run();

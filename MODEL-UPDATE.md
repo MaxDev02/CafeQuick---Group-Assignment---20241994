@@ -1,0 +1,9 @@
+# Model update and migration follow-up
+
+The original Entities.cs was replaced with Category.cs, MenuItem.cs, Order.cs and OrderStatus.cs. Do not retain Entities.cs when copying these files into an existing project. Property names, types, relationships, SQL precision, enum values and seed data are unchanged. Validation annotations and explicit keys do not require a schema migration here.
+
+Rubric A: three entities, three one-to-many relationships (Category/MenuItem, MenuItem/Order, IdentityUser/Order), Required/StringLength/Range annotations, virtual navigation properties and unique menu name index. OrderService retains future pickup and ownership checks. MVC/API callers must validate inputs, use authenticated student IDs and display service errors; do not bind entities directly for order creation. Existing demonstration pages are not final team pages.
+
+Migration issue: InitialCreate already creates IX_MenuItems_Name; UniqueMenuName is empty. Existing migrations were preserved because their applied status is unknown. To meet the actual model-change requirement, add a third migration. Suggested change: add `public string? Description { get; set; }` with `[StringLength(200)]` to Category.cs (optional field, existing seed data remains valid). Then in Visual Studio Package Manager Console, default project CafeQuick, run `Add-Migration AddCategoryDescription`, `Update-Database`, `Get-Migration`. This optional change has not been applied in this archive. Do not delete applied migrations.
+
+Verification: source and archive inspected; .NET SDK unavailable in this environment, so build, tests and database update were not executed. Run Build Solution and Test > Run All Tests locally. The uploaded csproj references EF Core 8.0.11, retained unchanged. Build artifacts and IDE caches omitted.

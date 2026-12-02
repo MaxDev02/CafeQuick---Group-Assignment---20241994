@@ -143,7 +143,6 @@ Record the actual IIS URL here once deployment succeeds and show the running sit
 | DeAnthony Patterson | A, E/F shared | EF Core entities and relationships, SQL Server, annotations, unique index, migrations and seed data, LINQ search/sort, eager/lazy loading, raw SQL comparison, database logging, request timing middleware, scoped order service and service unit tests. Migration owner. |
 | Orville Baker | C, D, F shared | Identity registration/login/logout, roles, policies, fallback authorization, My Orders, JWT login, attribute-routed API controllers and DTOs, HTTP request collection and integration tests. |
 | Antonio Gray | B, E/F shared | Conventional MVC routing with integer constraint and custom default, menu CRUD, category add/edit, shared layout, partials, view component, model/ViewBag/TempData, linked dropdowns, helpers, custom client/server validation, action filter, controller tests and IIS publishing preparation. |
-| All members | G, H1, H2 | Public repository, individual commits on at least three different days, README, revised plan and 6–10 minute demonstration video. |
 
 
 
